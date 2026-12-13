@@ -253,26 +253,48 @@ window.HTS_RULES = {
       ]
     },
     {
-      id: 'leaders-monsters',
-      kicker: 'CARTAS GRANDES',
-      title: 'Líderes y Monstruos',
-      subtitle: 'Son las cartas gigantes de tu zona y del centro de la mesa:',
+      id: 'party-leaders',
+      kicker: 'CARTA GRANDE · TU ZONA',
+      title: 'Líderes de Grupo (Party Leaders)',
+      subtitle: 'Te representa toda la partida. Aunque parece un Héroe, funciona diferente:',
+      theme: 'light',
+      type: 'party-leaders',
+      points: [
+        'Habilidad pasiva permanente: se activa cada vez que se cumpla su condición (incluso varias veces en un mismo turno). Si la olvidas, no puedes volver atrás.',
+        'Intocable: nunca puede ser destruido, sacrificado, robado ni devuelto a tu mano, y tampoco equipa Objetos.',
+        '¿Cómo cuenta? SÍ cuenta como su clase de color (para ganar con 6 clases y requisitos de color en Monstruos), pero NO cuenta como símbolo gris "H".'
+      ],
+      compare: [
+        { aspect: 'Habilidad', leader: 'Pasiva (sin dados)', hero: '1 PA + tirar 2 dados (1/turno)' },
+        { aspect: '¿Se elimina?', leader: 'Nunca (intocable)', hero: 'Puede destruirse o robarse' },
+        { aspect: 'Requisito "H"', leader: 'NO cuenta como Héroe', hero: 'SÍ cuenta como "H"' },
+        { aspect: 'Objetos', leader: 'No puede equipar', hero: 'Máximo 1 Objeto' }
+      ],
+      note: 'En partidas de 2 jugadores no se usa a The Shadow Claw.'
+    },
+    {
+      id: 'monsters',
+      kicker: 'CARTAS GRANDES · CENTRO DE MESA',
+      title: 'Cómo Matar un Monstruo',
+      subtitle: 'Sigue estos 3 pasos en tu turno para cazar (SLAY) uno de los 3 Monstruos del centro:',
       theme: 'dark',
-      type: 'leaders-monsters',
-      leaderPoints: [
-        'Su habilidad funciona cada vez que se cumpla la condición (si se te olvida aplicarla en ese momento, no puedes volver atrás).',
-        'Nunca puede ser destruido, sacrificado, robado ni devuelto a la mano.',
-        'Cuenta como su clase para ganar con 6 clases y requisitos de clase en Monstruos, pero NO cuenta como símbolo gris "H" (Héroe).'
+      type: 'monsters',
+      steps: [
+        'Cumple los requisitos (REQUIREMENT): debes tener esas cartas ya en tu Grupo. El círculo de color acepta Líder o Héroe; el gris "H" solo Héroes. 1 carta solo cubre 1 círculo.',
+        'Gasta 2 PA y tira 2 dados: los 2 PA se gastan sí o sí. Tras tirar, cualquiera puede jugar Modificadores (no se puede usar Challenge contra un ataque).',
+        'Compara tu total final: Verde = lo cazas, ganas su habilidad permanente y volteas otro Monstruo. Rojo = castigo. En el medio = no pasa nada.'
       ],
       monsterExample: {
         name: 'Orthus (Ejemplo del Manual)',
         requires: ['Wizard', 'Any'],
         slay: '8+',
-        slayText: 'CAZAS este Monstruo y te quedas con su habilidad.',
+        slayText: '¡LO CAZAS! Pasa a tu mesa y ganas su habilidad permanente.',
+        midRange: '5 – 7',
+        midText: 'No pasa nada. Pierdes los 2 PA y Orthus sigue vivo.',
         fail: '4-',
-        failText: 'DESCARTAS 2 cartas (otros Monstruos piden SACRIFICAR un Héroe).',
-        note: 'Si sacas entre 5 y 7, no pasa nada: pierdes los 2 PA y el Monstruo sigue ahí. Cuando cazas uno, se voltea otro del mazo.'
-      }
+        failText: 'CASTIGO: Descartas 2 cartas (otros Monstruos piden sacrificar 1 Héroe).'
+      },
+      note: 'Dato curioso: Dracos es el único Monstruo al revés (lo cazas con 5- y te castiga con 8+). Si cazas tu 3er Monstruo, ganas la partida.'
     },
     {
       id: 'keywords',

@@ -8,7 +8,7 @@ Web app móvil ligera diseñada para explicar **Here to Slay** en la mesa de jue
 
 ## ¿Qué incluye?
 
-- **Reglas en 8 slides interactivas:** Objetivo del juego, preparación de la mesa, los 3 Puntos de Acción (`1 PA`, `2 PA`, `3 PA`), las 6 clases con sus íconos oficiales, Héroes/Objetos/Magia, Modificadores y Desafíos (`0 PA`), Líderes y Monstruos, y diccionario de palabras clave.
+- **Reglas en 9 slides interactivas:** Objetivo del juego, preparación de la mesa, los 3 Puntos de Acción (`1 PA`, `2 PA`, `3 PA`), las 6 clases con sus íconos oficiales, Héroes/Objetos/Magia, Modificadores y Desafíos (`0 PA`), Líderes de Grupo (y su diferencia con Héroes), Cómo matar Monstruos paso a paso, y diccionario de palabras clave.
 - **Traductor de las 95 cartas únicas del juego base (136 cartas físicas):**
   - 6 Líderes de Grupo (*Party Leaders*)
   - 15 Monstruos (*Monsters*)
@@ -34,7 +34,7 @@ here-to-slay-guia/
 ├── sw.js                 # Service Worker para funcionamiento offline
 ├── .nojekyll             # Sirve archivos estáticos directo en GitHub Pages
 ├── data/
-│   ├── rules.js          # 8 slides de reglas, clases, palabras clave y FAQ
+│   ├── rules.js          # 9 slides de reglas, clases, palabras clave y FAQ
 │   └── cards.js          # Catálogo completo de 95 cartas base traducidas
 └── js/
     ├── icons.js          # Íconos SVG de clases/tipos y generador QR offline

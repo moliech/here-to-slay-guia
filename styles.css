@@ -563,36 +563,91 @@ html, body {
   gap: 3px;
 }
 
-/* Slide 7: Dark Leaders & Monsters */
-.dark-section-box {
+/* Slide 7: Líder vs. Héroe */
+.compare-table {
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.compare-head,
+.compare-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 1fr;
+  gap: 6px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+  align-items: center;
+}
+
+.compare-head {
+  background: var(--navy-monster);
+  color: #F6E6C2;
+  font-family: 'Bitter', serif;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.compare-row {
+  border-top: 1px solid var(--border-soft);
+  line-height: 1.3;
+}
+
+.compare-row:nth-child(even) {
+  background: var(--bg-parchment);
+}
+
+.compare-row strong {
+  font-size: 11.5px;
+  color: var(--navy-monster);
+}
+
+/* Slide 8: Cómo matar un Monstruo */
+.monster-steps {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.monster-steps li {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
   background: var(--navy-monster-soft);
   border: 1px solid #39446B;
-  border-radius: var(--radius-md);
-  padding: 12px;
-  margin-bottom: 10px;
-}
-
-.dark-section-box h3 {
-  margin: 0 0 6px;
-  font-family: 'Bitter', serif;
-  font-size: 14.5px;
-  color: #F6E6C2;
-}
-
-.dark-section-box ul {
-  margin: 0;
-  padding-left: 16px;
-  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 12.2px;
   color: #E3E7F3;
-  display: grid;
-  gap: 4px;
+  line-height: 1.35;
+}
+
+.monster-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #D99B26;
+  color: #171C2E;
+  font-family: 'Bitter', serif;
+  font-size: 11.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
 }
 
 .monster-mini-card {
   background: #101423;
   border: 1.5px solid #485687;
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 11px;
 }
 
 .monster-mini-head {
@@ -600,7 +655,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .monster-mini-reqs {
@@ -616,7 +671,7 @@ html, body {
   width: 100%;
   padding: 6px 9px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 11.8px;
   font-weight: 600;
   margin-top: 5px;
 }
@@ -625,6 +680,12 @@ html, body {
   background: rgba(37, 122, 75, 0.24);
   border: 1px solid #3AA368;
   color: #D7F8E5;
+}
+
+.roll-pill.mid {
+  background: rgba(148, 163, 184, 0.16);
+  border: 1px solid #5B678E;
+  color: #D9DFEE;
 }
 
 .roll-pill.fail {
@@ -636,8 +697,8 @@ html, body {
 .roll-num {
   font-family: 'Bitter', serif;
   font-weight: 900;
-  font-size: 13px;
-  min-width: 34px;
+  font-size: 12.5px;
+  min-width: 42px;
   text-align: center;
   padding: 2px 5px;
   border-radius: 5px;
@@ -645,6 +706,7 @@ html, body {
 }
 
 .roll-pill.slay .roll-num { background: var(--slay-green); }
+.roll-pill.mid .roll-num { background: #48567D; }
 .roll-pill.fail .roll-num { background: var(--fail-red); }
 
 /* Slide 8: Keywords */

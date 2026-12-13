@@ -209,15 +209,41 @@
       `;
     }
 
-    if (slide.type === 'leaders-monsters') {
+    if (slide.type === 'party-leaders') {
+      return `
+        <div class="info-cards-stack">
+          <div class="info-card-box" style="border-left-color: #D99B26;">
+            <ul>
+              ${slide.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="compare-table" role="table" aria-label="Diferencia entre Líder de Grupo y Héroe">
+            <div class="compare-head" role="row">
+              <span role="columnheader"></span>
+              <span role="columnheader">Líder</span>
+              <span role="columnheader">Héroe</span>
+            </div>
+            ${slide.compare.map((row) => `
+              <div class="compare-row" role="row">
+                <strong role="rowheader">${escapeHtml(row.aspect)}</strong>
+                <span role="cell">${escapeHtml(row.leader)}</span>
+                <span role="cell">${escapeHtml(row.hero)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="slide-tip"><div class="tip-banner"><strong>Ojo (2 jugadores):</strong> ${escapeHtml(slide.note)}</div></div>
+      `;
+    }
+
+    if (slide.type === 'monsters') {
       const m = slide.monsterExample;
       return `
-        <div class="dark-section-box">
-          <h3>Líderes de Grupo (Party Leaders)</h3>
-          <ul>
-            ${slide.leaderPoints.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
-          </ul>
-        </div>
+        <ol class="monster-steps">
+          ${slide.steps.map((s, i) => `
+            <li><span class="monster-step-num">${i + 1}</span><span>${escapeHtml(s)}</span></li>
+          `).join('')}
+        </ol>
         <div class="monster-mini-card">
           <div class="monster-mini-head">
             <strong style="font-family:Bitter,serif;font-size:14.5px;">${escapeHtml(m.name)}</strong>
@@ -230,12 +256,16 @@
             <span class="roll-num">${escapeHtml(m.slay)}</span>
             <span>${escapeHtml(m.slayText)}</span>
           </div>
+          <div class="roll-pill mid">
+            <span class="roll-num">${escapeHtml(m.midRange)}</span>
+            <span>${escapeHtml(m.midText)}</span>
+          </div>
           <div class="roll-pill fail">
             <span class="roll-num">${escapeHtml(m.fail)}</span>
             <span>${escapeHtml(m.failText)}</span>
           </div>
-          <p style="margin:8px 0 0;font-size:11.5px;color:#C7CEE3;">${escapeHtml(m.note)}</p>
         </div>
+        <p style="margin:10px 0 0;font-size:11.8px;color:#F6E6C2;line-height:1.35;">${escapeHtml(slide.note)}</p>
       `;
     }
 
