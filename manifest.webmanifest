@@ -1,0 +1,17 @@
+{
+  "name": "Here to Slay — Guía y Traductor ES",
+  "short_name": "Here to Slay ES",
+  "description": "Slides de reglas oficiales en español y traductor/escáner de las 95 cartas base de Here to Slay.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F1E8",
+  "theme_color": "#171C2E",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

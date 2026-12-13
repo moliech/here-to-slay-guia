@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#171C2E" />
+  <title>Here to Slay — Reglas y Traductor ES</title>
+  <meta name="description" content="Guía rápida en slides y diccionario traductor de las 95 cartas base de Here to Slay en español." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Encabezado oficial estilo manual -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo" aria-label="Here to Slay">
+          <span class="brand-here">HERE TO</span>
+          <span class="brand-slay">SLAY</span>
+        </div>
+        <span class="brand-badge">Guía ES</span>
+      </div>
+      <button type="button" class="btn-qr" id="btn-open-qr" aria-label="Compartir con código QR">
+        <span class="btn-qr-icon" id="qr-header-icon"></span>
+        <span>Compartir QR</span>
+      </button>
+    </header>
+
+    <!-- Contenido principal según pestaña -->
+    <main class="main-content" id="main-content">
+      <!-- TAB 1: REGLAS EN SLIDES -->
+      <section class="tab-panel active" id="tab-rules" aria-label="Reglas del juego">
+        <div class="slides-progress-row">
+          <span class="slide-counter" id="slide-counter">1 / 8</span>
+          <div class="slide-dots" id="slide-dots" role="tablist" aria-label="Diapositivas de reglas"></div>
+        </div>
+
+        <div class="slide-viewport" id="slide-viewport">
+          <div class="slide-stage" id="slide-stage"></div>
+        </div>
+
+        <div class="slide-controls">
+          <button type="button" class="btn-slide-nav" id="btn-prev-slide">
+            <span id="icon-prev-slide"></span>
+            <span>Anterior</span>
+          </button>
+          <button type="button" class="btn-slide-nav primary" id="btn-next-slide">
+            <span id="next-slide-label">Siguiente</span>
+            <span id="icon-next-slide"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: TRADUCTOR + ESCÁNER DE CARTAS -->
+      <section class="tab-panel" id="tab-cards" aria-label="Traductor de cartas">
+        <div class="search-toolbar">
+          <div class="search-input-wrap">
+            <span class="search-icon" id="icon-search"></span>
+            <input
+              type="search"
+              id="card-search-input"
+              class="search-input"
+              placeholder="Busca en inglés o español (ej. Orthus, Bad Axe, robar)..."
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+            />
+            <button type="button" class="btn-clear-search hidden" id="btn-clear-search" aria-label="Limpiar búsqueda">&times;</button>
+          </div>
+          <button type="button" class="btn-scan" id="btn-open-scanner" title="Escanear carta con cámara">
+            <span id="icon-camera"></span>
+            <span>Escanear</span>
+          </button>
+        </div>
+
+        <div class="filter-strip" id="type-filters" role="tablist" aria-label="Filtrar por tipo de carta"></div>
+        <div class="class-strip hidden" id="class-filters" aria-label="Filtrar por clase"></div>
+
+        <div class="cards-meta-row">
+          <span id="cards-count-label">95 cartas únicas</span>
+          <span class="cards-meta-hint">Toca cualquier carta para ver su traducción</span>
+        </div>
+
+        <div class="cards-list" id="cards-list"></div>
+      </section>
+
+      <!-- TAB 3: REFERENCIA RÁPIDA -->
+      <section class="tab-panel" id="tab-ref" aria-label="Referencia rápida">
+        <div id="ref-content"></div>
+      </section>
+    </main>
+
+    <!-- Navegación inferior fija -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" data-tab="rules">
+        <span class="nav-icon" id="nav-icon-rules"></span>
+        <span class="nav-label">Reglas</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="cards">
+        <span class="nav-icon" id="nav-icon-cards"></span>
+        <span class="nav-label">Cartas</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="ref">
+        <span class="nav-icon" id="nav-icon-ref"></span>
+        <span class="nav-label">Referencia</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: DETALLE DE CARTA -->
+  <div class="modal-backdrop hidden" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
+    <div class="modal-sheet" id="modal-card-sheet">
+      <button type="button" class="modal-close" id="btn-close-card" aria-label="Cerrar">&times;</button>
+      <div id="modal-card-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ESCÁNER CON CÁMARA -->
+  <div class="modal-backdrop hidden" id="modal-scanner" role="dialog" aria-modal="true" aria-labelledby="scanner-title">
+    <div class="modal-sheet scanner-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="scanner-title">Escanear Carta</h2>
+        <button type="button" class="modal-close inline" id="btn-close-scanner" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="scanner-desc">Encuadra <strong>solo el título en inglés</strong> de la carta dentro del recuadro para traducirla al instante.</p>
+
+      <div class="camera-box" id="camera-box">
+        <video id="scanner-video" autoplay playsinline muted></video>
+        <div class="camera-overlay">
+          <div class="target-frame">
+            <span class="target-label">NOMBRE DE LA CARTA AQUÍ</span>
+          </div>
+        </div>
+        <div class="camera-error hidden" id="camera-error"></div>
+      </div>
+
+      <div class="scanner-actions">
+        <button type="button" class="btn-primary-full" id="btn-capture-scan">Capturar y Traducir</button>
+        <label class="btn-secondary-full" for="scanner-file-input">
+          <span>Tomar o subir foto</span>
+          <input type="file" id="scanner-file-input" accept="image/*" capture="environment" class="sr-only" />
+        </label>
+      </div>
+
+      <div class="scanner-status hidden" id="scanner-status"></div>
+      <div class="scanner-results hidden" id="scanner-results"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: COMPARTIR QR -->
+  <div class="modal-backdrop hidden" id="modal-qr" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-sheet qr-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="qr-modal-title">Invitar a la Mesa</h2>
+        <button type="button" class="modal-close inline" id="btn-close-qr" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="qr-desc">Tus amigos escanean este QR con la cámara de su celular y abren la guía al instante, sin descargar nada.</p>
+      <div class="qr-frame" id="qr-svg-container"></div>
+      <div class="qr-url-box">
+        <code id="qr-url-text"></code>
+        <button type="button" class="btn-copy-url" id="btn-copy-url">Copiar</button>
+      </div>
+      <div class="qr-local-tip hidden" id="qr-local-tip">
+        <strong>Modo prueba local:</strong> Estás viendo este archivo desde tu computadora o celular. Cuando lo subas gratis a <em>GitHub Pages</em>, <em>Cloudflare Pages</em> o <em>Netlify</em>, este QR apuntará automáticamente al enlace público con cámara HTTPS para todos.
+      </div>
+    </div>
+  </div>
+
+  <script src="js/icons.js" defer></script>
+  <script src="data/rules.js" defer></script>
+  <script src="data/cards.js" defer></script>
+  <script src="js/scanner.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
