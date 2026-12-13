@@ -107,11 +107,11 @@
       script.async = true;
       script.onload = () => {
         if (window.Tesseract) resolve(window.Tesseract);
-        else reject(new Error('No se pudo inicializar el motor de lectura.'));
+        else reject(new Error('No se pudo iniciar el lector de texto.'));
       };
       script.onerror = () => {
         tesseractPromise = null;
-        reject(new Error('Necesitas conexión a internet la primera vez para cargar el escáner OCR.'));
+        reject(new Error('Se requiere conexión a internet la primera vez para activar el lector de cámara.'));
       };
       document.head.appendChild(script);
     });
@@ -121,7 +121,7 @@
   async function startCamera(videoEl) {
     stopCamera();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      throw new Error('Tu navegador o esta dirección local no permite abrir la cámara en vivo. Usa el botón "Tomar o subir foto" o abre la web con HTTPS.');
+      throw new Error('La cámara en vivo requiere una conexión segura o permiso del navegador. Puedes usar la opción "Subir o tomar foto".');
     }
     try {
       activeStream = await navigator.mediaDevices.getUserMedia({
@@ -137,7 +137,7 @@
       return true;
     } catch (err) {
       stopCamera();
-      throw new Error('No pudimos acceder a la cámara (' + (err.message || 'permiso denegado') + '). Puedes usar "Tomar o subir foto" como alternativa.');
+      throw new Error('No fue posible acceder a la cámara. Verifica los permisos o usa "Subir o tomar foto".');
     }
   }
 
@@ -174,7 +174,7 @@
   function captureTitleRegion(videoEl) {
     const vw = videoEl.videoWidth;
     const vh = videoEl.videoHeight;
-    if (!vw || !vh) throw new Error('La cámara aún está iniciando.');
+    if (!vw || !vh) throw new Error('La cámara aún se está iniciando. Intenta de nuevo en un segundo.');
     // Coincide con la caja guía horizontal centrada en el visor
     const sw = vw * 0.78;
     const sh = vh * 0.28;
@@ -201,20 +201,20 @@
       };
       img.onerror = () => {
         URL.revokeObjectURL(url);
-        reject(new Error('No pudimos leer esa imagen.'));
+        reject(new Error('No se pudo procesar la imagen seleccionada.'));
       };
       img.src = url;
     });
   }
 
   async function scanCanvas(canvas, cards, onStatus) {
-    if (onStatus) onStatus('Cargando lector de texto (primera vez)...');
+    if (onStatus) onStatus('Preparando el lector de texto...');
     const Tesseract = await loadTesseract();
-    if (onStatus) onStatus('Leyendo el nombre de la carta...');
+    if (onStatus) onStatus('Leyendo el título de la carta...');
     const res = await Tesseract.recognize(canvas, 'eng', {
       logger: (m) => {
         if (m && m.status === 'recognizing text' && onStatus) {
-          onStatus('Analizando texto: ' + Math.round((m.progress || 0) * 100) + '%');
+          onStatus('Analizando imagen: ' + Math.round((m.progress || 0) * 100) + '%');
         }
       }
     });

@@ -1,7 +1,7 @@
 {
-  "name": "Here to Slay — Guía y Traductor ES",
-  "short_name": "Here to Slay ES",
-  "description": "Slides de reglas oficiales en español y traductor/escáner de las 95 cartas base de Here to Slay.",
+  "name": "Here to Slay — Guía y Traductor",
+  "short_name": "Here to Slay",
+  "description": "Guía interactiva de reglas y traductor de cartas de Here to Slay (juego base) en español.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F5F1E8",

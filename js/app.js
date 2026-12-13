@@ -132,7 +132,7 @@
           <span class="meta-pill">${escapeHtml(RULES.meta.duration)}</span>
           <span class="meta-pill">136 cartas físicas</span>
         </div>
-        <div class="slide-tip"><div class="tip-banner"><strong>Tip:</strong> ${escapeHtml(slide.tip)}</div></div>
+        <div class="slide-tip"><div class="tip-banner"><strong>Nota:</strong> ${escapeHtml(slide.tip)}</div></div>
       `;
     }
 
@@ -148,7 +148,7 @@
             <li><span class="step-num">${idx + 1}</span><span>${escapeHtml(s)}</span></li>
           `).join('')}
         </ol>
-        <div class="slide-tip"><div class="tip-banner"><strong>Ojo (2 jugadores):</strong> ${escapeHtml(slide.note)}</div></div>
+        <div class="slide-tip"><div class="tip-banner"><strong>Partidas de 2 jugadores:</strong> ${escapeHtml(slide.note)}</div></div>
       `;
     }
 
@@ -232,7 +232,7 @@
             `).join('')}
           </div>
         </div>
-        <div class="slide-tip"><div class="tip-banner"><strong>Ojo (2 jugadores):</strong> ${escapeHtml(slide.note)}</div></div>
+        <div class="slide-tip"><div class="tip-banner"><strong>Partidas de 2 jugadores:</strong> ${escapeHtml(slide.note)}</div></div>
       `;
     }
 
@@ -444,13 +444,16 @@
 
   function renderCardsList() {
     const filtered = getFilteredCards();
-    els.cardsCountLabel.textContent = filtered.length === 1 ? '1 carta encontrada' : `${filtered.length} cartas encontradas`;
+    const hasActiveFilters = Boolean(state.search.trim()) || state.typeFilter !== 'All' || state.classFilter !== 'All';
+    els.cardsCountLabel.textContent = hasActiveFilters
+      ? (filtered.length === 1 ? '1 carta encontrada' : `${filtered.length} cartas encontradas`)
+      : `${filtered.length} cartas en el catálogo`;
 
     if (filtered.length === 0) {
       els.cardsList.innerHTML = `
         <div class="empty-state">
-          <strong>No encontramos esa carta</strong>
-          <p style="margin:6px 0 0;font-size:13px;">Prueba borrando filtros o escribiendo solo 2 o 3 letras del nombre en inglés.</p>
+          <strong>Sin resultados</strong>
+          <p style="margin:6px 0 0;font-size:13px;">Prueba borrando los filtros o buscando por el nombre original en inglés.</p>
         </div>
       `;
       return;
@@ -511,7 +514,7 @@
 
       ${c.tipEs ? `
         <div class="tip-banner" style="margin-top:10px;">
-          <strong>Consejo de regla:</strong> ${escapeHtml(c.tipEs)}
+          <strong>Nota de regla:</strong> ${escapeHtml(c.tipEs)}
         </div>
       ` : ''}
 
@@ -565,13 +568,20 @@
           </div>
         `).join('')}
       </div>
+
+      <footer class="project-credit" aria-label="Créditos de la guía">
+        <span class="project-credit-kicker">GUÍA FAN · JUEGO BASE</span>
+        <p>Desarrollo guiado por <strong>Esteban J Molina</strong> · <a href="https://github.com/moliech" target="_blank" rel="noopener noreferrer">@moliech</a></p>
+        <p><em>Here to Slay</em> y sus reglas pertenecen a Unstable Games.</p>
+        <a class="project-credit-link" href="https://github.com/moliech/here-to-slay-guia" target="_blank" rel="noopener noreferrer">Ver el proyecto en GitHub <span aria-hidden="true">↗</span></a>
+      </footer>
     `;
   }
 
   // --- ESCÁNER DE CARTAS ---
   function showScanResults(res) {
     if (!res.matches || res.matches.length === 0) {
-      els.scannerResults.innerHTML = '<div class="tip-banner">No pudimos leer el título con claridad. Intenta acercar más el nombre o búscalo escribiendo 3 letras.</div>';
+      els.scannerResults.innerHTML = '<div class="tip-banner">No se pudo leer el título con claridad. Acerca la cámara o usa el buscador manual.</div>';
       els.scannerResults.classList.remove('hidden');
       return;
     }
@@ -579,7 +589,7 @@
     const best = res.matches[0];
     els.scannerResults.innerHTML = `
       <div style="font-size:12px;color:#5C554C;">
-        Texto detectado: <strong>"${escapeHtml(res.text || '—')}"</strong>
+        Texto leído: <strong>"${escapeHtml(res.text || '—')}"</strong>
       </div>
       ${res.matches.map((m, idx) => `
         <button type="button" class="hts-card ${m.card.type === 'Monster' ? 'monster-card' : ''}" data-scan-card-id="${escapeHtml(m.card.id)}">
@@ -598,9 +608,9 @@
     els.scannerResults.classList.remove('hidden');
 
     if (best.score >= 72) {
-      els.scannerStatus.textContent = `¡Carta identificada: ${best.card.name}! Toca el resultado para ver detalles.`;
+      els.scannerStatus.textContent = `Carta identificada: ${best.card.name}. Tócala para ver detalles.`;
     } else {
-      els.scannerStatus.textContent = 'Aquí tienes las coincidencias más cercanas:';
+      els.scannerStatus.textContent = 'Coincidencias más cercanas:';
     }
   }
 
@@ -643,7 +653,7 @@
     const shareUrl = isFile
       ? 'https://moliech.github.io/here-to-slay-guia/'
       : window.location.href;
-    els.qrUrlText.textContent = isFile ? 'Súbela gratis para generar tu link público' : shareUrl;
+    els.qrUrlText.textContent = isFile ? 'Vista previa local (enlace sin publicar)' : shareUrl;
     els.qrSvgContainer.innerHTML = ICONS.renderQrSvg(shareUrl, 210);
     els.qrLocalTip.classList.toggle('hidden', !isFile);
     els.modalQr.classList.remove('hidden');
@@ -798,9 +808,9 @@
       try {
         await navigator.clipboard.writeText(window.location.href);
         els.btnCopyUrl.textContent = '¡Copiado!';
-        setTimeout(() => { els.btnCopyUrl.textContent = 'Copiar'; }, 1500);
+        setTimeout(() => { els.btnCopyUrl.textContent = 'Copiar enlace'; }, 1500);
       } catch (_) {
-        els.btnCopyUrl.textContent = 'Copia arriba';
+        els.btnCopyUrl.textContent = 'No disponible';
       }
     });
 

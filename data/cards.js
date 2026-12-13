@@ -99,8 +99,8 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "Each time you play a Magic card, DRAW a card.",
-    "effectEs": "Cada vez que juegues una carta de Magia, ROBA 1 carta.",
-    "tipEs": "Recuerda robar la carta justo al jugar la Magia; no puedes reclamarla turnos después."
+    "effectEs": "Cada vez que juegues una carta de Magia, TOMA 1 carta.",
+    "tipEs": "Recuerda tomar la carta justo al jugar la Magia; no puedes reclamarla turnos después."
   },
   {
     "id": "abyss-queen",
@@ -120,7 +120,7 @@ window.HTS_CARDS = [
     ],
     "effectEn": "Each time another player plays a Modifier card on one of your rolls, +1 to your roll.",
     "effectEs": "Cada vez que otro jugador juegue un Modificador sobre una de tus tiradas, suma +1 a tu tirada.",
-    "tipEs": "Un excelente antídoto contra los rivales que intentan sabotear tus dados."
+    "tipEs": "Contrarresta los Modificadores negativos que otros jugadores apliquen a tus tiradas."
   },
   {
     "id": "anuran-cauldron",
@@ -159,8 +159,8 @@ window.HTS_CARDS = [
       "Any"
     ],
     "effectEn": "Each time you successfully roll to use a Hero card's effect, you may DRAW a card.",
-    "effectEs": "Cada vez que logres tirar con éxito para usar el efecto de un Héroe, puedes ROBAR 1 carta.",
-    "tipEs": "Solo robas si la tirada iguala o supera el requisito del Héroe (después de Modificadores)."
+    "effectEs": "Cada vez que logres tirar con éxito para usar el efecto de un Héroe, puedes TOMAR 1 carta.",
+    "tipEs": "Solo tomas la carta si la tirada iguala o supera el requisito del Héroe (después de Modificadores)."
   },
   {
     "id": "bloodwing",
@@ -200,8 +200,8 @@ window.HTS_CARDS = [
       "Any"
     ],
     "effectEn": "Each time you would DESTROY a Hero card, you may STEAL that Hero card instead.",
-    "effectEs": "Cada vez que fueras a DESTRUIR un Héroe rival, puedes ROBARLO para tu Grupo en su lugar.",
-    "tipEs": "Convierte cualquier efecto de destruir (Héroes o Magias) en un robo directo."
+    "effectEs": "Cada vez que fueras a DESTRUIR un Héroe rival, puedes QUITARLO para tu Grupo en su lugar.",
+    "tipEs": "Convierte cualquier efecto de destruir (Héroes o Magias) en una captura directa para tu Grupo."
   },
   {
     "id": "crowned-serpent",
@@ -220,7 +220,7 @@ window.HTS_CARDS = [
       "Any"
     ],
     "effectEn": "Each time any player (including you) plays a Modifier card, you may DRAW a card.",
-    "effectEs": "Cada vez que cualquier jugador (incluido tú) juegue un Modificador, puedes ROBAR 1 carta.",
+    "effectEs": "Cada vez que cualquier jugador (incluido tú) juegue un Modificador, puedes TOMAR 1 carta.",
     "tipEs": "Se activa también en los turnos de tus rivales cuando usen Modificadores."
   },
   {
@@ -259,8 +259,8 @@ window.HTS_CARDS = [
       "Any"
     ],
     "effectEn": "Each time a Hero card in your Party is destroyed, you may DRAW a card.",
-    "effectEs": "Cada vez que un Héroe de tu Grupo sea destruido, puedes ROBAR 1 carta.",
-    "tipEs": "¡Ojo con los números! Es el único Monstruo invertido: cázalo sacando 5 o menos, y fallas con 8 o más."
+    "effectEs": "Cada vez que un Héroe de tu Grupo sea destruido, puedes TOMAR 1 carta.",
+    "tipEs": "Es el único Monstruo con rangos invertidos: se caza con 5 o menos y activa su castigo con 8 o más."
   },
   {
     "id": "malamammoth",
@@ -279,7 +279,7 @@ window.HTS_CARDS = [
       "Ranger"
     ],
     "effectEn": "Each time you DRAW an Item card, you may play it immediately.",
-    "effectEs": "Cada vez que ROBES una carta de Objeto, puedes equiparla/jugarla inmediatamente gratis.",
+    "effectEs": "Cada vez que TOMES una carta de Objeto, puedes equiparla/jugarla inmediatamente gratis.",
     "tipEs": "No te cuesta Punto de Acción si la juegas en ese instante."
   },
   {
@@ -321,8 +321,8 @@ window.HTS_CARDS = [
       "Wizard"
     ],
     "effectEn": "Each time you DRAW a Magic card, you may play it immediately.",
-    "effectEs": "Cada vez que ROBES una carta de Magia, puedes jugarla inmediatamente sin gastar Puntos de Acción.",
-    "tipEs": "Si robas la Magia en el turno de otro jugador y decides usarla, puedes jugarla al instante."
+    "effectEs": "Cada vez que TOMES una carta de Magia, puedes jugarla inmediatamente sin gastar Puntos de Acción.",
+    "tipEs": "Si tomas la Magia en el turno de otro jugador y decides usarla, puedes jugarla al instante."
   },
   {
     "id": "rex-major",
@@ -341,7 +341,7 @@ window.HTS_CARDS = [
       "Guardian"
     ],
     "effectEn": "Each time you DRAW a Modifier card, you may reveal it, then DRAW a second card.",
-    "effectEs": "Cada vez que ROBES un Modificador, puedes mostrarlo a los demás y ROBAR una segunda carta.",
+    "effectEs": "Cada vez que TOMES un Modificador, puedes mostrarlo a los demás y TOMAR una segunda carta.",
     "tipEs": "Si la segunda carta también es un Modificador, puedes volver a encadenar el efecto."
   },
   {
@@ -361,7 +361,7 @@ window.HTS_CARDS = [
     ],
     "effectEn": "Your Hero cards cannot be destroyed.",
     "effectEs": "Tus cartas de Héroe no pueden ser destruidas por efectos de otros jugadores.",
-    "tipEs": "Ojo: sí pueden ser robadas (STEAL) o sacrificadas (SACRIFICE) por ti mismo."
+    "tipEs": "Esta protección no evita que tus Héroes sean quitados (STEAL) ni sacrificados (SACRIFICE)."
   },
   {
     "id": "titan-wyvern",
@@ -418,7 +418,7 @@ window.HTS_CARDS = [
     "requires": [],
     "effectEn": "Trade hands with another player.",
     "effectEs": "Intercambia toda tu mano de cartas con la de otro jugador.",
-    "tipEs": "Ideal cuando tienes pocas cartas y un rival tiene la mano llena."
+    "tipEs": "El intercambio aplica sobre la mano completa de cada jugador, sin importar cuántas cartas tenga."
   },
   {
     "id": "fuzzy-cheeks",
@@ -434,7 +434,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "DRAW a card and play a Hero card from your hand immediately.",
-    "effectEs": "ROBA 1 carta y juega inmediatamente 1 carta de Héroe de tu mano (sin gastar otro PA).",
+    "effectEs": "TOMA 1 carta y juega inmediatamente 1 carta de Héroe de tu mano (sin gastar otro PA).",
     "tipEs": "Cuando bajes ese Héroe nuevo, puedes tirar enseguida para activar su habilidad."
   },
   {
@@ -485,7 +485,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "DRAW a card. If that card is a Hero card, you may play it immediately.",
-    "effectEs": "ROBA 1 carta. Si es un Héroe, puedes jugarlo inmediatamente en tu Grupo.",
+    "effectEs": "TOMA 1 carta. Si es un Héroe, puedes jugarlo inmediatamente en tu Grupo.",
     "tipEs": "Si decides jugarlo de inmediato, puedes tirar los dados por su efecto al instante."
   },
   {
@@ -503,7 +503,7 @@ window.HTS_CARDS = [
     "requires": [],
     "effectEn": "Do nothing.",
     "effectEs": "No hace nada.",
-    "tipEs": "Su utilidad es sumar rápidamente un Bardo barato en tu Grupo para completar las 6 clases o atacar Monstruos."
+    "tipEs": "Aunque no tiene efecto activo, aporta la clase Bardo para completar las 6 clases o cumplir requisitos de Monstruo."
   },
   {
     "id": "peanut",
@@ -519,7 +519,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "DRAW 2 cards.",
-    "effectEs": "ROBA 2 cartas del mazo principal.",
+    "effectEs": "TOMA 2 cartas del mazo principal.",
     "tipEs": "Una fuente muy confiable de cartas con tirada media (7+)."
   },
   {
@@ -536,7 +536,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "Choose a player. STEAL a Hero card from that player's Party and move Tipsy Tootie to that player's Party.",
-    "effectEs": "Elige un jugador. ROBA 1 Héroe de su Grupo para el tuyo y pasa a Tipsy Tootie al Grupo de ese jugador.",
+    "effectEs": "Elige un jugador. QUITA 1 Héroe de su Grupo para el tuyo y pasa a Tipsy Tootie al Grupo de ese jugador.",
     "tipEs": "Es un intercambio de Héroes: si Tipsy Tootie tenía un Objeto equipado, el Objeto se mueve con él."
   },
   {
@@ -638,7 +638,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "DRAW 2 cards. If at least one of those cards is a Challenge card, you may reveal it, then DESTROY a Hero card.",
-    "effectEs": "ROBA 2 cartas. Si al menos una es un Desafío (Challenge), puedes mostrarla para DESTRUIR 1 Héroe rival.",
+    "effectEs": "TOMA 2 cartas. Si al menos una es un Desafío (Challenge), puedes mostrarla para DESTRUIR 1 Héroe rival.",
     "tipEs": "No pierdes la carta de Desafío al mostrarla: se queda en tu mano."
   },
   {
@@ -689,8 +689,8 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "Hero cards in your Party cannot be stolen until your next turn.",
-    "effectEs": "Los Héroes de tu Grupo no pueden ser robados (STEAL) hasta tu próximo turno.",
-    "tipEs": "Te protege frente a efectos de robo o intercambio forzado durante toda la ronda."
+    "effectEs": "Los Héroes de tu Grupo no pueden ser quitados (STEAL) hasta tu próximo turno.",
+    "tipEs": "Te protege frente a efectos que quitan o intercambian Héroes durante toda la ronda."
   },
   {
     "id": "guiding-light",
@@ -758,7 +758,7 @@ window.HTS_CARDS = [
     "requires": [],
     "effectEn": "Hero cards in your Party cannot be destroyed until your next turn.",
     "effectEs": "Los Héroes de tu Grupo no pueden ser destruidos hasta tu próximo turno.",
-    "tipEs": "Ojo: todavía pueden ser robados o sacrificados por efectos que digan SACRIFICE."
+    "tipEs": "Esta protección no impide que tus Héroes sean quitados (STEAL) o sacrificados (SACRIFICE)."
   },
   {
     "id": "radiant-horn",
@@ -775,7 +775,7 @@ window.HTS_CARDS = [
     "requires": [],
     "effectEn": "Search the discard pile for a Modifier card and add it to your hand.",
     "effectEs": "Busca en la pila de descarte 1 carta de Modificador y añádela a tu mano.",
-    "tipEs": "Excelente para recuperar un +4 o -4 que ya se haya jugado."
+    "tipEs": "Permite recuperar cualquier carta de Modificador de la pila de descarte."
   },
   {
     "id": "vibrant-glow",
@@ -792,7 +792,7 @@ window.HTS_CARDS = [
     "requires": [],
     "effectEn": "+5 to all of your rolls until the end of your turn.",
     "effectEs": "Suma +5 a todas tus tiradas hasta el final de tu turno.",
-    "tipEs": "Ideal para asegurar ataques a Monstruos difíciles en ese mismo turno."
+    "tipEs": "El bono de +5 aplica a todas tus tiradas restantes del turno, incluidos ataques a Monstruos y Desafíos."
   },
   {
     "id": "wise-shield",
@@ -826,7 +826,7 @@ window.HTS_CARDS = [
     "requires": [],
     "effectEn": "Look at the top 3 cards of the deck. Add one to your hand, then return the other two to the top of the deck in any order.",
     "effectEs": "Mira las 3 cartas superiores del mazo. Añade una a tu mano y devuelve las otras dos encima del mazo en el orden que quieras.",
-    "tipEs": "Te deja planificar qué robarán los demás o qué robarás tú después."
+    "tipEs": "Te deja planificar qué tomarán los demás o qué tomarás tú después."
   },
   {
     "id": "hook",
@@ -842,7 +842,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "Play an Item card from your hand immediately and DRAW a card.",
-    "effectEs": "Juega inmediatamente 1 carta de Objeto de tu mano y ROBA 1 carta.",
+    "effectEs": "Juega inmediatamente 1 carta de Objeto de tu mano y TOMA 1 carta.",
     "tipEs": "Puedes equipar ese Objeto a cualquiera de tus Héroes (o un Objeto Maldito a un rival) sin gastar otro PA."
   },
   {
@@ -860,7 +860,7 @@ window.HTS_CARDS = [
     "requires": [],
     "effectEn": "Search the discard pile for an Item card and add it to your hand.",
     "effectEs": "Busca en la pila de descarte 1 carta de Objeto y añádela a tu mano.",
-    "tipEs": "Sirve tanto para recuperar Objetos buenos como Máscaras o Objetos Malditos."
+    "tipEs": "Puedes elegir cualquier carta de Objeto en el descarte: positivos, Máscaras u Objetos Malditos."
   },
   {
     "id": "quick-draw",
@@ -876,8 +876,8 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "DRAW 2 cards. If at least one of them is an Item card, you may play it immediately.",
-    "effectEs": "ROBA 2 cartas. Si al menos una es un Objeto, puedes jugarlo inmediatamente gratis.",
-    "tipEs": "Si robas 2 Objetos, solo puedes jugar inmediatamente uno de ellos con este efecto."
+    "effectEs": "TOMA 2 cartas. Si al menos una es un Objeto, puedes jugarlo inmediatamente gratis.",
+    "tipEs": "Si tomas 2 Objetos, solo puedes jugar inmediatamente uno de ellos con este efecto."
   },
   {
     "id": "serious-grey",
@@ -893,7 +893,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "DESTROY a Hero card and DRAW a card.",
-    "effectEs": "DESTRUYE 1 carta de Héroe y ROBA 1 carta.",
+    "effectEs": "DESTRUYE 1 carta de Héroe y TOMA 1 carta.",
     "tipEs": "Elimina una amenaza rival mientras repones tu mano."
   },
   {
@@ -927,8 +927,8 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "DRAW 3 cards and DISCARD a card.",
-    "effectEs": "ROBA 3 cartas y luego DESCARTA 1 carta de tu mano.",
-    "tipEs": "Puedes descartar cualquiera de las cartas de tu mano, no necesariamente una de las recién robadas."
+    "effectEs": "TOMA 3 cartas y luego DESCARTA 1 carta de tu mano.",
+    "tipEs": "Puedes descartar cualquiera de las cartas de tu mano, no necesariamente una de las recién tomadas."
   },
   {
     "id": "wily-red",
@@ -944,8 +944,8 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "DRAW until you have 7 cards in your hand.",
-    "effectEs": "ROBA cartas hasta tener 7 cartas en tu mano.",
-    "tipEs": "Si ya tienes 7 o más cartas en mano, no robas ninguna."
+    "effectEs": "TOMA cartas hasta tener 7 cartas en tu mano.",
+    "tipEs": "Si ya tienes 7 o más cartas en mano, no tomas ninguna."
   },
   {
     "id": "kit-napper",
@@ -961,8 +961,8 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "STEAL a Hero card.",
-    "effectEs": "ROBA 1 carta de Héroe del Grupo de otro jugador y añádela al tuyo.",
-    "tipEs": "Si el Héroe robado tiene un Objeto equipado, también te quedas con ese Objeto."
+    "effectEs": "QUITA 1 carta de Héroe del Grupo de otro jugador y añádela al tuyo.",
+    "tipEs": "Si el Héroe quitado tiene un Objeto equipado, también te quedas con ese Objeto."
   },
   {
     "id": "meowzio",
@@ -978,7 +978,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "Choose a player. STEAL a Hero card from that player's Party and pull a card from that player's hand.",
-    "effectEs": "Elige a un jugador. ROBA 1 Héroe de su Grupo y además toma 1 carta al azar de su mano.",
+    "effectEs": "Elige a un jugador. QUITA 1 Héroe de su Grupo y además toma 1 carta al azar de su mano.",
     "tipEs": "Doble golpe contra el jugador que vaya ganando."
   },
   {
@@ -995,8 +995,8 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "Pull 2 cards from another player's hand. That player may DRAW a card.",
-    "effectEs": "Toma 2 cartas al azar de la mano de otro jugador. Ese jugador puede ROBAR 1 carta del mazo.",
-    "tipEs": "Fácil de activar (6+); perfecto para quitar Modificadores o Desafíos de la mano rival."
+    "effectEs": "Toma 2 cartas al azar de la mano de otro jugador. Ese jugador puede TOMAR 1 carta del mazo.",
+    "tipEs": "Las 2 cartas se toman al azar, sin mirar la mano del rival."
   },
   {
     "id": "shurikitty",
@@ -1098,7 +1098,7 @@ window.HTS_CARDS = [
     "requires": [],
     "effectEn": "Search the discard pile for a Magic card and add it to your hand.",
     "effectEs": "Busca en la pila de descarte 1 carta de Magia y añádela a tu mano.",
-    "tipEs": "Gran carta de inicio (5+) para reciclar hechizos fuertes."
+    "tipEs": "Permite revisar toda la pila de descarte y recuperar cualquier carta de Magia."
   },
   {
     "id": "buttons",
@@ -1132,7 +1132,7 @@ window.HTS_CARDS = [
     "requires": [],
     "effectEn": "DESTROY 2 Hero cards.",
     "effectEs": "DESTRUYE 2 cartas de Héroe (pueden ser de distintos jugadores).",
-    "tipEs": "Uno de los efectos más destructivos del juego; requiere 10+."
+    "tipEs": "Puedes elegir los 2 Héroes del mismo jugador o de jugadores distintos."
   },
   {
     "id": "hopper",
@@ -1165,7 +1165,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "DRAW a card. If that card is a Magic card, you may play it immediately and DRAW a second card.",
-    "effectEs": "ROBA 1 carta. Si es una Magia, puedes jugarla inmediatamente y ROBAR una segunda carta.",
+    "effectEs": "TOMA 1 carta. Si es una Magia, puedes jugarla inmediatamente y TOMAR una segunda carta.",
     "tipEs": "Jugar esa Magia gratis activa también la habilidad de The Cloaked Sage si es tu Líder."
   },
   {
@@ -1199,8 +1199,8 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "STEAL a Hero card and DESTROY a Hero card.",
-    "effectEs": "ROBA 1 carta de Héroe de un Grupo rival y DESTRUYE 1 carta de Héroe.",
-    "tipEs": "Tirada alta (11+), pero cambia por completo la mesa en un solo turno."
+    "effectEs": "QUITA 1 carta de Héroe de un Grupo rival y DESTRUYE 1 carta de Héroe.",
+    "tipEs": "El Héroe quitado y el Héroe destruido pueden pertenecer al mismo jugador o a jugadores distintos."
   },
   {
     "id": "wiggles",
@@ -1216,8 +1216,8 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "STEAL a Hero card and roll to use its effect immediately.",
-    "effectEs": "ROBA 1 carta de Héroe de un Grupo rival y tira los dados para usar su efecto inmediatamente.",
-    "tipEs": "El efecto del Héroe robado se activa gratis (sin gastar otro Punto de Acción)."
+    "effectEs": "QUITA 1 carta de Héroe de un Grupo rival y tira los dados para usar su efecto inmediatamente.",
+    "tipEs": "El efecto del Héroe quitado se activa gratis (sin gastar otro Punto de Acción)."
   },
   {
     "id": "bard-mask",
@@ -1318,7 +1318,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "If you unsuccessfully roll to use the equipped Hero card's effect, DRAW a card.",
-    "effectEs": "Si fallas la tirada al intentar usar el efecto del Héroe equipado, ROBA 1 carta.",
+    "effectEs": "Si fallas la tirada al intentar usar el efecto del Héroe equipado, TOMA 1 carta.",
     "tipEs": "Es un Objeto positivo (aunque parezca moneda): te premia con 1 carta si fallas el dado."
   },
   {
@@ -1353,7 +1353,7 @@ window.HTS_CARDS = [
     "requires": [],
     "effectEn": "Each time you roll to use the equipped Hero card's effect, +2 to your roll.",
     "effectEs": "Cada vez que tires los dados para usar el efecto del Héroe equipado, suma +2 a tu tirada.",
-    "tipEs": "Uno de los mejores Objetos para Héroes con tiradas difíciles de 9+ o 10+."
+    "tipEs": "El bono de +2 solo aplica al tirar por la habilidad del Héroe que lleva el anillo."
   },
   {
     "id": "sealing-key",
@@ -1421,7 +1421,7 @@ window.HTS_CARDS = [
     "requires": [],
     "effectEn": "The equipped Hero card is considered a Wizard instead of its original class.",
     "effectEs": "El Héroe equipado cuenta como clase Mago (Wizard) en lugar de su clase original.",
-    "tipEs": "Si el Héroe con la máscara es robado o destruido, la máscara va con él."
+    "tipEs": "Si el Héroe con la máscara es quitado o destruido, la máscara va con él."
   },
   {
     "id": "call-to-the-fallen",
@@ -1454,7 +1454,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "DRAW 3 cards and DISCARD a card.",
-    "effectEs": "ROBA 3 cartas y luego DESCARTA 1 carta de tu mano.",
+    "effectEs": "TOMA 3 cartas y luego DESCARTA 1 carta de tu mano.",
     "tipEs": "Puedes descartar cualquier carta de tu mano, no tiene que ser una de las 3 nuevas."
   },
   {
@@ -1505,7 +1505,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "DISCARD 2 cards, then STEAL a Hero card.",
-    "effectEs": "DESCARTA 2 cartas de tu mano y luego ROBA 1 carta de Héroe de un Grupo rival.",
+    "effectEs": "DESCARTA 2 cartas de tu mano y luego QUITA 1 carta de Héroe de un Grupo rival.",
     "tipEs": "Necesitas tener al menos 2 cartas adicionales en mano para poder pagarlo."
   },
   {
@@ -1522,7 +1522,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "Choose a player. STEAL a Hero card from that player's Party, then move a Hero card from your Party to that player's Party.",
-    "effectEs": "Elige a un jugador. ROBA 1 Héroe de su Grupo y luego mueve 1 Héroe de tu Grupo al suyo.",
+    "effectEs": "Elige a un jugador. QUITA 1 Héroe de su Grupo y luego mueve 1 Héroe de tu Grupo al suyo.",
     "tipEs": "Si el Héroe elegido tiene Objeto equipado, se mueve junto con él."
   },
   {
@@ -1556,7 +1556,7 @@ window.HTS_CARDS = [
     "punishEffectEs": null,
     "requires": [],
     "effectEn": "Return an Item card equipped to any player's Hero card to that player's hand, then DRAW a card.",
-    "effectEs": "Devuelve 1 carta de Objeto equipada a cualquier Héroe a la mano de ese jugador, y luego ROBA 1 carta.",
+    "effectEs": "Devuelve 1 carta de Objeto equipada a cualquier Héroe a la mano de ese jugador, y luego TOMA 1 carta.",
     "tipEs": "Sirve tanto para quitarte un Objeto Maldito como para quitarle un anillo +2 a un rival."
   },
   {

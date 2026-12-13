@@ -271,17 +271,31 @@
     const n = mat.length;
     const quiet = 2;
     const dim = n + quiet * 2;
-    let rects = '';
+    let bodyRects = '';
+    let tlRects = '';
+    let trRects = '';
+    let blRects = '';
     for (let r = 0; r < n; r++) {
       for (let c = 0; c < n; c++) {
-        if (mat[r][c]) {
-          rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`;
+        if (!mat[r][c]) continue;
+        const rect = `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`;
+        if (r <= 6 && c <= 6) {
+          tlRects += rect;
+        } else if (r <= 6 && c >= n - 7) {
+          trRects += rect;
+        } else if (r >= n - 7 && c <= 6) {
+          blRects += rect;
+        } else {
+          bodyRects += rect;
         }
       }
     }
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges" role="img" aria-label="Código QR para compartir">
       <rect width="${dim}" height="${dim}" fill="#FFFFFF"/>
-      <g fill="#171C2E">${rects}</g>
+      <g fill="#4A2175">${bodyRects}</g>
+      <g fill="#8A201B">${tlRects}</g>
+      <g fill="#1D3E72">${trRects}</g>
+      <g fill="#1E5C38">${blRects}</g>
     </svg>`;
   }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hts-guia-es-v2';
+const CACHE_NAME = 'hts-guia-es-v3';
 const ASSETS = [
   './',
   './index.html',

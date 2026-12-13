@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#171C2E" />
-  <title>Here to Slay — Reglas y Traductor ES</title>
-  <meta name="description" content="Guía rápida en slides y diccionario traductor de las 95 cartas base de Here to Slay en español." />
+  <title>Here to Slay — Guía y Traductor</title>
+  <meta name="description" content="Guía interactiva de reglas y traductor de cartas de Here to Slay (juego base) en español." />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,7 +64,7 @@
               type="search"
               id="card-search-input"
               class="search-input"
-              placeholder="Busca en inglés o español (ej. Orthus, Bad Axe, robar)..."
+              placeholder="Buscar carta en inglés o español (ej. Orthus, tomar)..."
               autocomplete="off"
               autocorrect="off"
               spellcheck="false"
@@ -81,8 +81,8 @@
         <div class="class-strip hidden" id="class-filters" aria-label="Filtrar por clase"></div>
 
         <div class="cards-meta-row">
-          <span id="cards-count-label">95 cartas únicas</span>
-          <span class="cards-meta-hint">Toca cualquier carta para ver su traducción</span>
+          <span id="cards-count-label">95 cartas en el catálogo</span>
+          <span class="cards-meta-hint">Toca una carta para ver sus detalles</span>
         </div>
 
         <div class="cards-list" id="cards-list"></div>
@@ -126,22 +126,22 @@
         <h2 class="modal-title" id="scanner-title">Escanear Carta</h2>
         <button type="button" class="modal-close inline" id="btn-close-scanner" aria-label="Cerrar">&times;</button>
       </div>
-      <p class="scanner-desc">Encuadra <strong>solo el título en inglés</strong> de la carta dentro del recuadro para traducirla al instante.</p>
+      <p class="scanner-desc">Ubica únicamente el <strong>título en inglés</strong> de la carta dentro del recuadro.</p>
 
       <div class="camera-box" id="camera-box">
         <video id="scanner-video" autoplay playsinline muted></video>
         <div class="camera-overlay">
           <div class="target-frame">
-            <span class="target-label">NOMBRE DE LA CARTA AQUÍ</span>
+            <span class="target-label">TÍTULO DE LA CARTA</span>
           </div>
         </div>
         <div class="camera-error hidden" id="camera-error"></div>
       </div>
 
       <div class="scanner-actions">
-        <button type="button" class="btn-primary-full" id="btn-capture-scan">Capturar y Traducir</button>
+        <button type="button" class="btn-primary-full" id="btn-capture-scan">Escanear título</button>
         <label class="btn-secondary-full" for="scanner-file-input">
-          <span>Tomar o subir foto</span>
+          <span>Subir o tomar foto</span>
           <input type="file" id="scanner-file-input" accept="image/*" capture="environment" class="sr-only" />
         </label>
       </div>
@@ -158,14 +158,14 @@
         <h2 class="modal-title" id="qr-modal-title">Invitar a la Mesa</h2>
         <button type="button" class="modal-close inline" id="btn-close-qr" aria-label="Cerrar">&times;</button>
       </div>
-      <p class="qr-desc">Tus amigos escanean este QR con la cámara de su celular y abren la guía al instante, sin descargar nada.</p>
+      <p class="qr-desc">Escanea este código QR con la cámara para abrir la guía y el traductor en el navegador.</p>
       <div class="qr-frame" id="qr-svg-container"></div>
       <div class="qr-url-box">
         <code id="qr-url-text"></code>
-        <button type="button" class="btn-copy-url" id="btn-copy-url">Copiar</button>
+        <button type="button" class="btn-copy-url" id="btn-copy-url">Copiar enlace</button>
       </div>
       <div class="qr-local-tip hidden" id="qr-local-tip">
-        <strong>Modo prueba local:</strong> Estás viendo este archivo desde tu computadora o celular. Cuando lo subas gratis a <em>GitHub Pages</em>, <em>Cloudflare Pages</em> o <em>Netlify</em>, este QR apuntará automáticamente al enlace público con cámara HTTPS para todos.
+        <strong>Vista previa local:</strong> Este QR apunta al enlace público de la guía. Para compartir la sesión actual, abre la aplicación desde su dirección web.
       </div>
     </div>
   </div>

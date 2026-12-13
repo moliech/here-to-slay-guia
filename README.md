@@ -2,13 +2,15 @@
 
 Web app móvil ligera diseñada para explicar **Here to Slay** en la mesa de juego y traducir al instante las cartas del juego base al español, sin que tus amigos tengan que descargar ninguna aplicación.
 
+Proyecto fan de desarrollo guiado por **Esteban J Molina** ([`@moliech`](https://github.com/moliech)). *Here to Slay*, sus personajes, reglas y mecánicas pertenecen a **Unstable Games**.
+
 🔗 **Enlace público (GitHub Pages):** https://moliech.github.io/here-to-slay-guia/
 
 ---
 
 ## ¿Qué incluye?
 
-- **Reglas en 9 slides interactivas:** Objetivo del juego, preparación de la mesa, los 3 Puntos de Acción (`1 PA`, `2 PA`, `3 PA`), las 6 clases con sus íconos oficiales, Héroes/Objetos/Magia, Modificadores y Desafíos (`0 PA`), Líderes de Grupo (y su diferencia con Héroes), Cómo matar Monstruos paso a paso, y diccionario de palabras clave.
+- **Reglas en 9 diapositivas interactivas:** Objetivo del juego, preparación de la mesa, los 3 Puntos de Acción (`1 PA`, `2 PA`, `3 PA`), las 6 clases con sus íconos, Héroes/Objetos/Magia, Modificadores y Desafíos (`0 PA`), Líderes de Grupo (y su diferencia con Héroes), cómo cazar Monstruos paso a paso, y diccionario de palabras clave.
 - **Traductor de las 95 cartas únicas del juego base (136 cartas físicas):**
   - 6 Líderes de Grupo (*Party Leaders*)
   - 15 Monstruos (*Monsters*)
